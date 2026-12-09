@@ -1,0 +1,886 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Open Sans", sans-serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --colorRed: rgb(196, 53, 58);
+  --colorBlue: rgba(17, 31, 46);
+}
+
+body {
+  background-color: var(--colorBlue);
+}
+
+.red {
+  color: var(--colorRed);
+}
+
+.card {
+  background-color: rgba(17, 31, 46, 0.762);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.contenedorVideo {
+  height: 580px;
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
+  overflow: hidden;
+}
+
+.contenedorVideo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  grid-area: 1 / 1;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.logo {
+  background-image: url(../img/logos/logo.png);
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: center;
+  height: 25%; /* Asegura que el div del logo tenga altura */
+  width: 600px; /* O el ancho que necesites para tu logo */
+  grid-area: 1 / 1; /* Ocupa la misma área que el video */
+  z-index: 10;
+  background-color: rgba(21, 39, 57, 0.16);
+  border-radius: 10px;
+}
+
+.fixedMenu {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  left: 0;
+  top: 0;
+  z-index: 1001;
+  background-color: white;
+  width: 80px;
+  height: 80px;
+}
+.fixedMenu img {
+  width: 100%;
+}
+
+.stikyNav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 80px;
+  background-color: rgba(17, 31, 46, 0.859);
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px,
+    rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+}
+
+.navList {
+  font-size: x-large;
+  display: flex;
+  flex-flow: row wrap;
+  list-style: none;
+  justify-content: space-evenly;
+  align-items: center;
+  column-gap: 70px;
+  text-transform: uppercase;
+  font-weight: 490;
+  font-size: 13px;
+  padding: 30px;
+}
+
+.navList a {
+  text-decoration: none;
+  color: white;
+  border-bottom: 3px solid transparent; /* INICIA el borde transparente */
+  transition: border-bottom 0.2s ease-out, color 0.2s ease-out,
+    background-color 0.2s ease-out; /* AÑADE LAS TRANSICIONES AQUÍ */
+}
+
+.navList li a:hover {
+  color: var(--colorRed);
+  border-bottom: 3px solid var(--colorRed);
+  padding: 15px 20px;
+  border-radius: 10px;
+}
+
+.hamburger-menu {
+  display: none; /* Oculto en pantallas grandes */
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 25px;
+  padding: 2px;
+  position: absolute; /* Posicionarlo absolutamente dentro de .stikyNav */
+  right: 20px; /* Separarlo del borde derecho */
+  z-index: 1002; /* Asegurarse de que esté por encima de la nav list */
+}
+
+.hamburger-menu .bar {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+.inicio {
+  display: grid;
+  grid-template: 1fr 0.5fr auto / 1fr 1fr;
+  grid-template-areas:
+    "texto imagen"
+    "horarios horarios"
+    "btn btn";
+  background-color: var(--colorBlue);
+  color: white;
+  border-radius: 20px;
+  box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+}
+
+.frase {
+  grid-area: texto;
+  text-decoration: crimson;
+  padding: 30px;
+  display: flex;
+  flex-flow: column;
+  gap: 60px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.frase h1 {
+  font-size: 8rem;
+}
+
+.frase p {
+  font-size: 2rem;
+}
+
+.imagenInicio {
+  grid-area: imagen;
+  margin: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px,
+    rgba(0, 0, 0, 0.07) 0px 4px 8px, rgba(0, 0, 0, 0.07) 0px 8px 16px,
+    rgba(0, 0, 0, 0.07) 0px 16px 32px, rgba(0, 0, 0, 0.07) 0px 32px 64px;
+}
+
+.contenedorHorarios {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  grid-area: horarios;
+}
+
+.horario {
+  display: grid;
+  grid-template: auto auto / 1fr 1fr;
+  grid-template-areas:
+    "thorario thorario"
+    "comida cena";
+  gap: 20px;
+  justify-items: stretch;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+}
+
+.horarios {
+  width: 100%;
+  text-align: center;
+  font-size: 80px;
+  grid-area: thorario;
+  width: 100%;
+}
+
+.comida {
+  grid-area: comida;
+  text-align: center;
+  width: 100%;
+  border-right: 1px solid white;
+  font-size: 30px;
+}
+
+.cena {
+  grid-area: cena;
+  text-align: center;
+  width: 100%;
+  font-size: 30px;
+}
+
+.contenedorBtn {
+  grid-area: btn;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.btnContacto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30vw;
+  height: 20vh;
+  border: 2px solid white;
+  border-radius: 15px;
+}
+
+.contenedorBtn a {
+  text-decoration: none;
+  color: white;
+}
+
+.btnContacto:hover {
+  color: var(--colorRed);
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px,
+    rgba(0, 0, 0, 0.22) 0px 15px 12px;
+}
+
+.stickyFooter,
+.stickyFooterNoso,
+.stickyFooterMenu,
+.stickyFooterContacto,
+.stickyFooterGaleria {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  z-index: -1;
+  padding: 20px;
+  background-image: url(../img/img/cuchillojapones.jpg);
+  background-repeat: repeat;
+  background-position: center;
+  overflow: hidden;
+  height: 30vh;
+  object-fit: cover;
+  width: 100%;
+  left: 0;
+}
+
+.redes {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.copy,
+.ubicacion {
+  color: whitesmoke;
+  text-align: center;
+  font-size: 20px;
+}
+
+/*          ------------Nosotros----------------           */
+
+.viewsHeader {
+  display: flex;
+  justify-content: center;
+  justify-items: center;
+  margin: 30px;
+  font-size: xx-large;
+  color: var(--colorRed);
+  border-bottom: 2px solid var(--colorRed);
+}
+
+.contenedorNosotros {
+  background-color: var(--colorBlue);
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.imgNosotros {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 110vh;
+  width: 70vw;
+  overflow: hidden;
+  grid-area: 1 / 1;
+  border-radius: 10px;
+  background-image: url(../img/img/Nosotros.jpeg);
+  background-repeat: repeat;
+  object-fit: cover;
+  background-position: center;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  margin-bottom: 50px;
+}
+
+.contenidoNosotros {
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  grid-area: 1 / 1;
+  text-align: center;
+  background-color: rgba(21, 39, 57, 0.733);
+  width: 80%;
+  height: 90%;
+  color: white;
+  border-radius: 10px;
+  gap: 15px;
+  padding: 30px;
+}
+
+/*          ------------Menu----------------           */
+
+.contenedorMenu {
+  display: flex;
+  flex-flow: column;
+  background-color: var(--colorBlue);
+  gap: 30px;
+  border-radius: 30px;
+}
+
+.menuTitle {
+  font-size: xx-large;
+  margin-inline: 30px;
+  margin-block: 15px;
+}
+
+.contenidoSushi,
+.contenidoRamen,
+.contenidoYakitori,
+.contenidoPostres,
+.contenidoBebidas {
+  padding: 15px;
+  margin-inline: 30px;
+  border-radius: 5px;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 30px;
+  justify-content: flex-start;
+  margin-bottom: 50px;
+}
+
+.item {
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px,
+    rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+}
+
+/*          ------------Contacto----------------           */
+
+.contenedorContacto {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-around;
+  padding: 30px;
+  background-color: var(--colorBlue);
+  border-radius: 30px;
+}
+
+.logoContacto img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.logoContacto {
+  background-color: white;
+  height: 60vh;
+  width: 40vw;
+  border-radius: 20px;
+}
+
+form {
+  background-color: rgba(17, 31, 46, 0.9);
+  color: white;
+  padding: 40px;
+  border-radius: 15px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: rgba(0, 0, 0, 0.5) 0px 10px 20px -5px;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 25px;
+}
+
+.quien,
+.correo,
+.cuando,
+.cuantos,
+.mensaje {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.correo {
+  width: 60%;
+}
+
+.quien,
+.cuando {
+  width: 45%;
+}
+
+form label {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: whitesmoke;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form input[type="number"],
+form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--colorRed);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 1em;
+  outline: none;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="date"]:focus,
+form input[type="number"]:focus,
+form textarea:focus {
+  border-color: var(--colorRed);
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 8px rgba(196, 53, 58, 0.6);
+}
+
+form textarea {
+  resize: vertical;
+  min-height: 100px;
+  max-height: 250px;
+}
+
+.enviar {
+  background-color: var(--colorRed);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 1.2em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  align-self: center;
+  width: 50%;
+  max-width: 200px;
+}
+
+.enviar:hover {
+  background-color: rgb(220, 60, 65);
+  transform: translateY(-2px);
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 5px 10px;
+}
+
+.enviar:active {
+  background-color: rgb(170, 45, 50);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/*          ------------Galeria----------------           */
+
+.containerGaleria {
+  background-color: var(--colorBlue);
+  padding-bottom: 50px;
+  border-radius: 30px;
+  padding-inline: 15px;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.contImg {
+  position: relative;
+  height: 70vh;
+}
+
+.numImg {
+  position: absolute;
+  padding: 5px;
+  background-color: rgba(0, 0, 0, 0.475);
+  border-radius: 5px;
+  margin: 10px;
+  color: white;
+}
+
+.prev,
+.next {
+  position: absolute;
+  color: white;
+  top: 50%;
+  padding: 5px;
+  margin: 5px;
+  font-size: 25px;
+  background-color: rgba(0, 0, 0, 0.475);
+  border-radius: 5px;
+}
+
+.next {
+  right: 15px;
+}
+
+.miniaturas {
+  display: flex;
+  object-fit: cover;
+  height: 30vh;
+}
+
+.min {
+  opacity: 0.6;
+}
+
+.active,
+.min:hover {
+  opacity: 1;
+}
+
+.descripcion-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 6vh;
+  background-color: rgba(196, 53, 58, 0.577);
+  color: white;
+}
+
+
+
+/* -------- @Media Movil--------- */
+
+@media screen and (min-width: 330px) and (max-width: 760px) {
+  /* inicio */
+
+  .logo {
+    width: 80%;
+  }
+
+  .stikyNav {
+    height: 80px; /* Altura más compacta para el nav en móvil */
+    justify-content: flex-end; /* Alinea el contenido (hamburguesa) a la derecha */
+    align-items: center;
+    padding-block: 25px; /* Padding para separar la hamburguesa del borde */
+    align-items: center;
+    flex-direction: row; /* Asegurar que el nav es una fila en móvil */
+  }
+
+  .hamburger-menu {
+    display: flex; /* Mostrar la hamburguesa en pantallas pequeñas */
+  }
+
+  .navList {
+    /* Ocultar por defecto la lista en móvil */
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-bottom: 16px;
+    row-gap: 15px;
+    font-size: 1.1em;
+    position: absolute; /* Posicionamiento absoluto para que no afecte el flujo del resto del contenido */
+    top: 0; /* Justo debajo de la stikyNav */
+    left: 0;
+    background-color: rgba(
+      17,
+      31,
+      46,
+      0.95
+    ); /* Fondo para la lista desplegable */
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 8px 16px;
+    transition: transform 0.3s ease-out; /* Transición para el efecto de despliegue */
+    transform: translateY(-100%); /* Inicialmente oculto hacia arriba */
+    z-index: 999; /* Por debajo de la nav principal, pero por encima del contenido */
+    overflow-y: auto; /* Para permitir scroll si la lista es muy larga */
+    max-height: calc(100vh - 60px); /* Ocupa el resto del viewport */
+  }
+
+  .navList.show {
+    display: flex; /* Mostrar cuando tenga la clase 'show' */
+    transform: translateY(0); /* Deslizar hacia abajo */
+  }
+
+  /* Estilos para animar la hamburguesa (opcional) */
+  .hamburger-menu.open .bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .hamburger-menu.open .bar:nth-child(2) {
+    opacity: 0; /* Barra del medio se oculta */
+  }
+  .hamburger-menu.open .bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+
+  /* --- ESTILOS PARA LA SECCIÓN DE INICIO (.inicio) --- */
+  .inicio {
+    /* Cambiar el grid layout para que los elementos se apilen verticalmente */
+    grid-template: auto auto auto auto / 1fr; /* Una sola columna para todos los elementos */
+    grid-template-areas:
+      "texto" /* Frase arriba */
+      "imagen" /* Luego la imagen */
+      "horarios" /* Después los horarios */
+      "btn"; /* Y al final el botón */
+    padding-top: 20px; /* Un poco de espacio arriba */
+    border-radius: 15px;
+    box-shadow: none;
+  }
+
+  .frase {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .frase h1 {
+    font-size: 4rem;
+    line-height: 1;
+  }
+
+  .frase p {
+    font-size: 1em;
+    line-height: 1.4;
+  }
+
+  .imagenInicio {
+    margin: 0 15px 30px 15px;
+    height: 30vh;
+  }
+  .imagenInicio img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Horarios */
+  .contenedorHorarios {
+    margin: 0 15px;
+  }
+
+  .horario {
+    grid-template: auto auto / 1fr;
+    grid-template-areas:
+      "thorario"
+      "comida"
+      "cena";
+    gap: 15px;
+    max-width: 100%;
+  }
+
+  .horarios {
+    font-size: 2.5em;
+    padding-bottom: 10px;
+  }
+
+  .comida {
+    border-right: none;
+    border-bottom: 1px solid white;
+    padding-bottom: 15px;
+  }
+
+  .comida h2,
+  .cena h2 {
+    font-size: 1.5em;
+  }
+
+  .comida p,
+  .cena p {
+    font-size: 0.9em;
+  }
+
+  .contenedorBtn {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  .btnContacto {
+    width: 80vw;
+    height: 10vh;
+  }
+
+  .btnContacto h2 {
+    font-size: 1.2em;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .prev,
+  .next {
+    top: 70%;
+  }
+
+  .contenidoNosotros {
+    width: 90%;
+    height: 97%;
+    padding: 10px;
+  }
+
+  /*---- Nosotros ----*/
+
+  .imgNosotros {
+    height: 196vh;
+    width: 40vh;
+  }
+
+  /*---- Contacto ----*/
+
+  .logoContacto {
+    width: 80vw;
+  }
+
+  /*---- Galeria ----*/
+
+  .miniaturas {
+    height: 16vh;
+  }
+
+  /*---- Footer ----*/
+
+  .stickyFooter,
+  .stickyFooterNoso,
+  .stickyFooterMenu,
+  .stickyFooterContacto,
+  .stickyFooterGaleria {
+    height: 35vh;
+  }
+}
+
+
+/*---- ipad Mini / Air ----*/
+
+@media screen and (min-width: 760px) and (max-width: 880px) {
+
+  /*---- inicio ----*/
+  .btnContacto {
+    text-align: center;
+    margin-top: 20px;
+    height: 13vh;
+  }
+
+  /*---- Nosotros ----*/
+
+  .imgNosotros {
+    height: 127vh;
+    width: 58vh;
+  }
+
+  /*---- Contacto ----*/
+
+  .logoContacto {
+    width: 71vw;
+  }
+
+  /*---- Galeria ----*/
+  .miniaturas {
+    height: 21vh;
+  }
+}
+
+
+
+/*---- @media Tablet ----*/
+
+@media screen and (min-width: 900px) and (max-width: 1000px) {
+  /*---- Inicio ----*/
+
+  .horarios {
+    font-size: 2.5em;
+    padding-block: 10px;
+  }
+
+  .btnContacto {
+    width: 80vw;
+    height: 10vh;
+  }
+
+  /*---- Footer ----*/
+
+  .stickyFooter,
+  .stickyFooterNoso,
+  .stickyFooterMenu,
+  .stickyFooterContacto,
+  .stickyFooterGaleria {
+    height: 15vh;
+  }
+
+  /*---- Nosotros ----*/
+
+  .imgNosotros {
+    height: 95vh;
+    width: 55vh;
+  }
+
+  .logoContacto {
+    height: 44vh;
+    width: 63vw;
+  }
+
+  /*---- Galeria ----*/
+
+  .miniaturas {
+    height: 17vh;
+  }
+}
+
+
+
+/*---- @Media Ipad Pro / surface Pro ----*/
+
+@media screen and (min-width: 1020px) and (max-width: 1050px) {
+  .btnContacto {
+    height: 12vh;
+    margin-top: 10px;
+  }
+
+  .stickyFooter,
+  .stickyFooterNoso,
+  .stickyFooterMenu,
+  .stickyFooterContacto,
+  .stickyFooterGaleria {
+    height: 15vh;
+  }
+
+  /*---- Nosotros ----*/
+
+  .imgNosotros {
+    height: 86vh;
+    width: 83vw;
+  }
+
+  /*---- Contacto ----*/
+
+  .logoContacto {
+    height: 46vh;
+    width: 51vw;
+  }
+
+  /*---- Galeria ----*/
+
+  .miniaturas {
+    height: 18vh;
+  }
+}
